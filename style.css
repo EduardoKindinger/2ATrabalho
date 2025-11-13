@@ -1,0 +1,1597 @@
+/* ---------------------------------------------------- */
+/* --- RESET / ESTILOS GLOBAIS (SEM ALTERAÇÃO) --- */
+/* ---------------------------------------------------- */
+
+:root {
+  /* Cores */
+  --color-primary: #000000; /* Preto principal para texto e fundo */
+  --color-secondary: #ff4500; /* Laranja forte/Vermelho alaranjado para CTA */
+  --color-text-light: #ffffff; /* Branco para texto em fundo escuro */
+  --color-text-dark: #1a1a1a; /* Escurecido para maior contraste */
+  --color-background-light: #f4f4f4; /* Cinza claro para seções de fundo */
+  --color-border: #cccccc; /* Cinza para bordas e linhas */
+
+  /* Fontes */
+  --font-body: 'Montserrat', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Espaçamento */
+  --spacing-small: 0.5rem;
+  --spacing-medium: 1rem;
+  --spacing-large: 2rem;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  /* MANTÉM background-light PARA O CORPO */
+  background-color: var(--color-background-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Esconder elementos de leitura de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ---------------------------------------------------- */
+/* --- HEADER E NAVBAR (AJUSTE NO CARRINHO) --- */
+/* ---------------------------------------------------- */
+
+header {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Sombra mais forte */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-small) var(--spacing-medium);
+}
+
+.logo img {
+  height: 45px; /* Levemente maior */
+  display: block;
+}
+
+.nav-link {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-weight: var(--font-weight-bold); /* Mais destaque */
+  font-size: 1rem;
+  padding: var(--spacing-small) var(--spacing-medium);
+  transition: color 0.3s, background-color 0.3s;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--color-secondary);
+  /* Adiciona um fundo sutil para hover */
+  background-color: rgba(255, 69, 0, 0.1);
+}
+
+/* Busca */
+/* Manter o estilo de busca como está */
+
+/* Carrinho - NOVO DESTAQUE: ANIMAÇÃO SUTIL */
+@keyframes pulse-cart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.cart-icon {
+  font-size: 1.8rem; /* Maior */
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: var(--color-secondary); /* Cor secundária para destaque */
+  transition: background-color 0.3s, transform 0.3s;
+  
+}
+
+.cart-icon:hover,
+.cart-icon:focus {
+  background-color: rgba(255, 69, 0, 0.2);
+  transform: scale(1.1); /* Efeito de zoom no hover */
+  outline: none; /* Remove outline padrão */
+  animation: pulse-cart 1.5s ease-in-out infinite; /* Animação para chamar a atenção */
+}
+
+
+/* ---------------------------------------------------- */
+/* --- CONTEÚDO PRINCIPAL E INTRO (MAIOR DESTAQUE) --- */
+/* ---------------------------------------------------- */
+
+.content-wrapper {
+  flex-grow: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-large) var(--spacing-medium);
+}
+
+.intro-section {
+  /* Altere a URL para o caminho real da sua imagem! */
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('') no-repeat center center/cover;
+  color: var(--color-text-light);
+  padding: 80px 20px; /* Mais padding vertical */
+  text-align: center;
+  border-radius: 12px; /* Borda levemente maior */
+  margin-bottom: var(--spacing-large);
+  min-height: 400px; /* Maior altura mínima */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* NOVO DESTAQUE: Borda neon sutil */
+  border: 2px solid var(--color-secondary);
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.5); 
+}
+
+.intro-box {
+  max-width: 650px;
+  /* Fundo totalmente transparente para enfatizar o fundo da seção */
+  background-color: transparent; 
+  padding: var(--spacing-large);
+  border-radius: 8px;
+}
+
+#intro-heading {
+  font-size: 3rem; /* Título maior */
+  margin-bottom: var(--spacing-medium);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  /* NOVO DESTAQUE: Sombra de texto para 'pop' */
+  text-shadow: 2px 2px 5px var(--color-primary); 
+}
+
+.intro-section p {
+  font-size: 1.2rem; /* Texto maior */
+  margin-bottom: var(--spacing-large);
+  font-weight: var(--font-weight-regular);
+  text-shadow: 1px 1px 3px var(--color-primary);
+}
+
+.cta-button {
+  display: inline-block;
+  background-color: var(--color-secondary);
+  color: var(--color-text-light);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  padding: 1.1rem 2.5rem; /* Mais espaçoso */
+  border-radius: 50px; /* Borda curva para estilo mais moderno */
+  letter-spacing: 2px; /* Mais espaçamento entre letras */
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  /* NOVO DESTAQUE: Sombra forte para 3D effect */
+  box-shadow: 0 8px 15px rgba(255, 69, 0, 0.4); 
+}
+
+.cta-button:hover,
+.cta-button:focus {
+  background-color: #ff6347; /* Tom de laranja mais suave */
+  transform: translateY(-4px) scale(1.05); /* Efeito de 'pulo' mais pronunciado */
+  box-shadow: 0 12px 20px rgba(255, 69, 0, 0.6);
+}
+
+/* ---------------------------------------------------- */
+/* --- NOVO DESTAQUE: SEÇÃO DE PRODUTOS --- */
+/* ---------------------------------------------------- */
+
+.highlight-section {
+    padding: var(--spacing-large);
+    background-color: var(--color-primary); /* Fundo preto para alto contraste */
+    color: var(--color-text-light);
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: var(--spacing-large);
+}
+
+.highlight-section h3 {
+    font-size: 2rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-medium);
+    text-transform: uppercase;
+    font-weight: var(--font-weight-bold);
+}
+
+.product-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: var(--spacing-medium);
+    flex-wrap: wrap;
+    margin-top: var(--spacing-large);
+}
+
+.product-card {
+    background-color: #1a1a1a;
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+    width: 280px;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--color-secondary);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 69, 0, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: var(--spacing-small);
+}
+
+.product-card h4 {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-small);
+}
+
+.product-card p {
+    color: var(--color-secondary);
+    font-weight: var(--font-weight-bold);
+    font-size: 1.2rem;
+}
+
+/* ---------------------------------------------------- */
+/* --- FOOTER (AJUSTE NO DESTAQUE) --- */
+/* ---------------------------------------------------- */
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  padding: var(--spacing-large) var(--spacing-medium);
+  margin-top: auto;
+  border-top: 3px solid var(--color-secondary); /* Borda superior de destaque */
+}
+
+/* O restante do FOOTER e RESPONSIVIDADE permanece o mesmo (exceto ajustes de fonte/tamanho menores) */
+
+.site-footer h3 {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-medium);
+  font-weight: var(--font-weight-bold);
+  font-size: 1.6rem; /* Levemente maior */
+}
+
+.developer-instagrams a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.developer-instagrams a:hover,
+.developer-instagrams a:focus {
+  color: var(--color-secondary);
+  text-shadow: 0 0 5px var(--color-secondary);
+}
+
+
+/* ---------------------------------------------------- */
+/* --- RESPONSIVIDADE (MOBILE FIRST) --- */
+/* ---------------------------------------------------- */
+
+/* Telas menores que 768px (Móvel/Tablet) */
+@media (max-width: 768px) {
+  /* ... (Estilos da navbar permanecem os mesmos para mobile) ... */
+
+  #intro-heading {
+    font-size: 2.5rem;
+  }
+  
+  .intro-section p {
+    font-size: 1rem;
+  }
+  
+  .product-grid {
+      flex-direction: column;
+      align-items: center;
+  }
+  
+  .product-card {
+      width: 90%;
+      max-width: 350px;
+  }
+}
+
+/* Telas muito pequenas (Móvel extremo) */
+@media (max-width: 480px) {
+  /* ... (Estilos da navbar permanecem os mesmos para mobile extremo) ... */
+    
+  .cta-button {
+      padding: 0.8rem 1.5rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+  }
+}
+/*
+ * style.css
+ * Estilos da Loja Online InVk (Aplicáveis a index.html e tenis.html)
+ */
+
+/* 1. Variáveis e Reset Básico */
+:root {
+  --primary-color: #000; /* Preto */
+  --secondary-color: #fff; /* Branco */
+  --accent-color: #ff4500; /* Laranja forte para destaque */
+  --text-color: #333;
+  --light-gray: #f4f4f4;
+  --dark-gray: #666;
+  --font-family: 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--secondary-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+ul {
+  list-style: none;
+}
+
+/* 2. Cabeçalho (Header) e Navegação (Navbar) */
+header {
+  background-color: var(--secondary-color);
+  border-bottom: 1px solid var(--light-gray);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+
+.logo img {
+  height: 40px; 
+}
+
+/* Links centrais */
+.nav-center a {
+  font-weight: 600;
+  padding: 10px 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Barra de Pesquisa */
+.search-bar {
+  display: flex;
+  border: 1px solid var(--dark-gray);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#search-input {
+  padding: 8px 15px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 200px;
+}
+
+.search-bar button {
+  background-color: var(--light-gray);
+  border: none;
+  padding: 0 10px;
+  cursor: pointer;
+  color: var(--dark-gray);
+  font-size: 16px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.search-bar button:hover {
+  background-color: var(--accent-color);
+  color: var(--secondary-color);
+}
+
+/* Ícone do Carrinho */
+.cart-icon {
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--primary-color);
+}
+
+#cart-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: var(--accent-color);
+  color: var(--secondary-color);
+  border-radius: 50%;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Acessibilidade */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 3. Conteúdo Principal e Produtos (Específico de tenis.html) */
+.content-wrapper {
+  flex-grow: 1; 
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 20px;
+}
+
+/* Estilo para o Título da Seção (usado em tenis.html) */
+.section-title {
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 40px auto 30px auto; /* Centraliza vertical e horizontal */
+  text-align: center;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 10px;
+  display: inline-block;
+  width: auto;
+  max-width: 90%;
+  display: block;
+}
+
+/* ... (Seção 3. Conteúdo Principal e Produtos) ... */
+
+/* Grid de Produtos - Ajustado para manter o layout centralizado */
+.products-grid {
+    display: grid;
+    /* Ajuste para garantir que o min-width funcione bem em telas pequenas */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    /* NOVO: Centraliza o grid dentro do container se houver poucos itens */
+    justify-content: center;
+}
+
+/* Card de Produto (Mantido) */
+.product-card {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* NOVO: Garante que os cards tenham uma largura máxima para não ficarem largos demais quando houver poucos resultados */
+    max-width: 350px; 
+    width: 100%;
+    margin: 0 auto; /* Centraliza o card individualmente se o grid não puder fazer isso */
+}
+
+/* ... (outras regras) ... */
+
+
+/* 6. Responsividade (AJUSTES FINAIS PARA LAYOUT) */
+@media (max-width: 768px) {
+    /* ... (Regras de Navbar e Busca) ... */
+    
+    /* Grid de produtos */
+    .products-grid {
+        /* Permite que o grid se adapte melhor a telas menores */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+        gap: 20px;
+    }
+    
+    /* ... (outras regras de responsividade) ... */
+}
+
+/* Regra para forçar 1 coluna em celulares muito pequenos (Mantida e Importante) */
+@media (max-width: 500px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Garante que o card ocupe quase toda a largura, mas com margem */
+    .product-card {
+        max-width: 95%; 
+    }
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.product-card h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  height: 3em; 
+  overflow: hidden;
+}
+
+.product-card p {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 15px;
+}
+
+/* Botão Comprar (CTA do Produto) */
+.buy-btn {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+.buy-btn:hover {
+  background-color: var(--accent-color);
+}
+
+/* 4. Rodapé (Footer) */
+.site-footer {
+  background-color: var(--primary-color);
+  color: var(--light-gray);
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-content h3 {
+  color: var(--secondary-color);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.footer-content p {
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--dark-gray);
+}
+
+/* Instagram dos Desenvolvedores */
+.developer-instagrams {
+  margin: 25px 0;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.developer-instagrams h4 {
+  color: var(--light-gray);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.developer-instagrams ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; 
+}
+
+.developer-instagrams a {
+  color: var(--accent-color); 
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.developer-instagrams a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* Direitos Autorais */
+.footer-copy {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9em;
+  color: var(--dark-gray);
+}
+
+/* 5. Snackbar (Notificação de Carrinho) */
+.snackbar {
+  visibility: hidden; 
+  min-width: 250px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  padding: 16px;
+  position: fixed;
+  z-index: 1000;
+  bottom: 30px; 
+  right: 30px; 
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.5s linear, visibility 0s 0.5s;
+}
+
+.snackbar.show {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.5s linear;
+}
+
+.snackbar-text {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.snackbar-text span:first-child {
+  margin-right: 10px;
+  font-size: 1.2em;
+  color: #76FF03; /* Verde para o check */
+}
+
+/* 6. Responsividade */
+@media (max-width: 768px) {
+  .navbar {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+  }
+
+  .logo {
+      flex-basis: 100%; 
+      text-align: center;
+      margin-bottom: 10px;
+  }
+
+  .nav-center {
+      order: 3; 
+      flex-basis: 100%;
+      justify-content: center;
+      margin-bottom: 10px;
+  }
+  
+  .nav-right {
+      order: 4;
+      flex-basis: 100%;
+      justify-content: center;
+      gap: 15px;
+  }
+
+  #search-input {
+      width: 150px; 
+  }
+
+  .section-title {
+      font-size: 1.5em;
+  }
+
+  .developer-instagrams ul {
+      flex-direction: column;
+      gap: 5px;
+  }
+}
+/* ------------------------------------------------------------------- */
+/* --- CSS APRIMORADO PARA ESTÉTICA (Foco em Preto, Branco e Suavidade) --- */
+/* ------------------------------------------------------------------- */
+
+/* Paleta de Cores: #333 (Preto Principal), #FF0000 (Vermelho/Destaque), #FCFCFC (Fundo), #E0E0E0 (Borda Suave) */
+
+/* Reset Básico e Fontes */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #fcfcfc; /* Fundo levemente mais branco/suave */
+  color: #333; 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  flex: 1; 
+  padding: 20px;
+}
+
+/* --- HEADER (Navbar e Barra de Pesquisa) --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%; 
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0; /* Borda mais suave */
+}
+
+.logo img {
+  height: 30px; 
+  width: auto;
+}
+
+.nav-center {
+  flex-grow: 1; 
+  text-align: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: 1.0em;
+  padding: 10px 15px;
+  transition: color 0.3s ease;
+  letter-spacing: 0.5px; /* Mais elegante */
+}
+
+.nav-link:hover {
+  color: #ff0000;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Barra de Pesquisa */
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dcdcdc; /* Borda mais discreta */
+  border-radius: 5px;
+  padding: 1px;
+  background-color: #fff;
+  width: 150px;
+  transition: width 0.3s ease, border-color 0.3s ease;
+}
+
+.search-bar:focus-within {
+  width: 170px;
+  border-color: #333; /* Foco em preto */
+}
+
+.search-bar input {
+  border: none;
+  padding: 5px 8px; 
+  font-size: 0.9em;
+  flex-grow: 1;
+  background: #f7f7f7; /* Fundo suave no input */
+  min-width: 0;
+}
+
+.search-bar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555; 
+  padding: 0 3px;
+  margin: 0;
+  line-height: 1;
+  font-size: 1.0em;
+  transition: color 0.3s ease;
+}
+
+.search-bar button:hover {
+  color: #ff0000;
+}
+
+.cart-icon {
+  font-size: 1.5em;
+  color: #333;
+  cursor: pointer;
+}
+
+.cart-icon:hover {
+  color: #ff0000;
+}
+
+
+/* --- Container Principal (Login/Checkout) --- */
+.container {
+max-width: 450px; 
+margin: 40px auto; 
+padding: 30px; 
+background: #ffffff;
+color: #333;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra sutil para flutuar */
+border: 1px solid #e0e0e0; 
+border-radius: 8px; /* Cantos levemente arredondados */
+}
+
+.carrinho, .pagamento {
+  display: none;
+  max-width: 850px; /* Mais espaço para o carrinho */
+  border: none;
+  padding: 30px 0;
+  box-shadow: none;
+}
+
+h1 { 
+  text-align: center; 
+  font-weight: 700; 
+  font-size: 2em; /* Título maior */
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* --- ESTILOS LOGIN/CADASTRO (StockX) --- */
+.auth-tabs {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  flex-grow: 1;
+  padding: 15px 0;
+  background: none;
+  border: none;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  color: #333;
+  border-bottom: 3px solid #ff0000; 
+}
+
+#login-form h2, #cadastro-form h2 {
+  text-align: left;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.forgot-password {
+  float: right;
+  color: #333;
+  font-size: 0.9em;
+  text-decoration: none;
+  margin-bottom: 20px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.terms-policy {
+  text-align: center;
+  font-size: 0.8em;
+  color: #666;
+  margin-top: 25px;
+}
+
+.need-account {
+  text-align: center;
+  font-size: 0.9em;
+}
+
+.need-account a, .terms-policy a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.need-account a:hover, .terms-policy a:hover {
+  color: #ff0000;
+}
+
+.or-divider {
+  text-align: center;
+  margin: 20px 0;
+  color: #999;
+  font-size: 0.9em;
+  position: relative;
+}
+.or-divider::before, .or-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #e0e0e0;
+}
+.or-divider::before { left: 0; }
+.or-divider::after { right: 0; }
+
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background: none;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.social-btn:hover {
+  border-color: #333;
+}
+
+/* Inputs e Botões */
+input { 
+  width: 100%; 
+  padding: 18px; /* Mais altos */
+  margin-bottom: 25px; 
+  border-radius: 3px; 
+  border: 1px solid #e0e0e0; 
+  background: #fff;
+  color: #333;
+  box-sizing: border-box;
+  font-size: 1em;
+  transition: border-color 0.2s ease;
+}
+input:focus {
+  border-color: #333; 
+  outline: none;
+}
+
+.primary-btn { 
+  background: #333; 
+  color: #fff; 
+  padding: 20px; /* Mais alto */
+  width: 100%; 
+  border: none; 
+  border-radius: 3px; 
+  cursor: pointer; 
+  font-weight: 600; 
+  margin-top: 15px;
+  font-size: 1.2em;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease;
+}
+
+.primary-btn:hover { 
+  background: #ff0000; /* Destaque ao passar o mouse */
+}
+
+/* --- STEP NAVIGATOR (Nike) --- */
+.step-navigator {
+  display: flex;
+  justify-content: center;
+  max-width: 700px;
+  margin: 30px auto 50px auto;
+}
+
+.step {
+  padding: 12px 30px;
+  background-color: #f0f0f0; /* Fundo suave */
+  color: #777;
+  font-weight: 600;
+  text-align: center;
+  flex-grow: 1;
+  position: relative;
+  border-right: 1px solid #fff; 
+  text-transform: uppercase;
+  font-size: 0.95em;
+}
+
+.step:first-child {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.step:last-child {
+  border-right: none;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.step.active {
+  background-color: #333; 
+  color: #fff;
+  font-weight: 700;
+}
+.step.active + .step {
+  background-color: #ccc; 
+}
+
+.step-navigator .step:first-child.active {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #333;
+}
+
+/* --- ESTILOS CARRINHO/PAGAMENTO --- */
+.cart-item { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 15px; 
+  padding: 15px; 
+  background: #fff; 
+  border-radius: 8px; /* Mais suave */
+  border: 1px solid #f0f0f0; 
+  border-left: 5px solid #ff0000; /* Linha de destaque mais grossa */
+}
+
+.cart-item img { 
+  width: 80px; 
+  height: auto; 
+  border-radius: 3px; 
+}
+
+.cart-item-details { 
+  flex: 1; 
+  margin-left: 20px; 
+  font-size: 1.05em;
+  font-weight: 500;
+}
+
+.cart-item-controls { 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+}
+
+.cart-item-controls button { 
+  padding: 5px 10px; 
+  border: 1px solid #e0e0e0; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  background: #fff; 
+  color: #333; 
+  font-weight: bold; 
+}
+
+#cart-total {
+  color: #333; 
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+/* Pagamento */
+.opcao-pagamento { 
+  padding: 25px; /* Mais espaçoso */
+  margin-bottom: 15px; 
+  background: #fff; 
+  border: 1px solid #e0e0e0; 
+  border-radius: 8px;
+  cursor: pointer; 
+  text-align: center; 
+  font-size: 1.1em;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.opcao-pagamento:hover { 
+  background: #f7f7f7; 
+  border-color: #333; /* Destaque em preto */
+}
+
+.pedido-finalizado { 
+  text-align: center; 
+  margin-top: 30px; 
+  background: #f0fff0; 
+  border: 2px solid #00c46a; 
+  padding: 40px; 
+  border-radius: 8px; 
+}
+
+.rastreamento { 
+  font-weight: bold; 
+  color: #ff0000; 
+  margin-top: 15px; 
+  display: block; 
+  font-size: 1.2em; 
+}
+
+.desconto-btn { 
+  display: inline-block; 
+  margin-top: 25px; 
+  padding: 15px 30px; 
+  background: #00c46a; 
+  color: #fff; 
+  border-radius: 5px; 
+  text-decoration: none; 
+  font-weight: 700;
+}
+
+.report-problem {
+  color: #666; 
+  text-decoration: underline;
+  font-size: 0.9em;
+}
+
+.site-footer {
+  padding: 30px 5%;
+  background-color: #f7f7f7;
+  color: #666;
+  text-align: center;
+  margin-top: 50px;
+  border-top: 1px solid #e0e0e0;
+}
+/* Variáveis e Reset Básico (Mantido do exemplo anterior) */
+:root {
+  --primary-color: #3f51b5; /* Azul principal */
+  --secondary-color: #ff4081; /* Destaque */
+  --text-color: #333;
+  --bg-color: #f4f4f9;
+  --white: #fff;
+  --border-radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+a, label {
+  text-decoration: none;
+  color: var(--primary-color);
+  cursor: pointer; /* Adicionado cursor pointer para labels */
+}
+
+/* --- Estilos de Layout (Mantidos do exemplo anterior) --- */
+
+/* ... (Todo o CSS de Navbar, Inputs, Botões, etc. que você já tinha) ... */
+
+/* --- NOVOS ESTILOS PARA INTERATIVIDADE CSS-ONLY --- */
+
+/* Esconde todos os elementos de controle (radio buttons e checkboxes) */
+.checkout-radio,
+.auth-radio,
+.finish-checkbox {
+  display: none;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* 1. CONTROLE DOS PASSOS DO CHECKOUT (step-control-1, 2, 3) */
+
+.step-navigator {
+  display: flex;
+  justify-content: space-between;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border-bottom: 3px solid #ccc;
+  color: #999;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Ativa o passo 1 se o radio 1 estiver checado */
+#step-control-1:checked ~ .step-navigator #step-1,
+/* Ativa o passo 2 se o radio 2 estiver checado */
+#step-control-2:checked ~ .step-navigator #step-2,
+/* Ativa o passo 3 se o radio 3 estiver checado */
+#step-control-3:checked ~ .step-navigator #step-3 {
+  border-bottom: 3px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Oculta todos os containers de conteúdo por padrão */
+.container {
+  display: none;
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-top: 30px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mostra o container de Identificação quando o radio 1 está checado */
+#step-control-1:checked ~ .container#login-container {
+  display: block;
+  max-width: 500px;
+}
+
+/* Mostra o container de Carrinho quando o radio 2 está checado */
+#step-control-2:checked ~ .container#cart-container {
+  display: block;
+  max-width: 800px;
+}
+
+/* Mostra o container de Pagamento quando o radio 3 está checado */
+#step-control-3:checked ~ .container#pagamento-container {
+  display: block;
+  max-width: 600px;
+}
+
+/* 2. CONTROLE DO LOGIN/CADASTRO (auth-radio) */
+
+.auth-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  /* ... estilos de tab-btn ... */
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #999;
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+
+/* Ativa a aba de Sign Up se o radio 'signup-radio' estiver checado */
+#signup-radio:checked ~ .auth-tabs #signup-tab {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+/* Ativa a aba de Log In se o radio 'login-radio' estiver checado */
+#login-radio:checked ~ .auth-tabs #login-tab {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+/* Esconde ambos os formulários por padrão */
+#login-form, #cadastro-form {
+  display: none;
+}
+
+/* Mostra o Login se o radio 'login-radio' estiver checado */
+#login-radio:checked ~ .auth-content #login-form {
+  display: block;
+}
+
+/* Mostra o Cadastro se o radio 'signup-radio' estiver checado */
+#signup-radio:checked ~ .auth-content #cadastro-form {
+  display: block;
+}
+
+/* 3. CONTROLE DA FINALIZAÇÃO DO PEDIDO (finish-checkbox) */
+
+/* Esconde o sucesso e mostra as opções por padrão */
+#pedido-finalizado {
+  display: none;
+}
+
+#payment-options-section {
+  display: block;
+}
+
+/* Quando o checkbox 'finish-control' está checado, */
+/* esconde as opções de pagamento... */
+#finish-control:checked ~ #payment-options-section {
+  display: none;
+}
+
+/* ... e mostra o bloco de pedido finalizado. */
+#finish-control:checked ~ .pedido-finalizado {
+  display: block;
+  /* Adicione estilos de sucesso aqui, se necessário */
+  text-align: center;
+  padding: 40px 0;
+  border: 2px solid #4caf50;
+  background-color: #e8f5e9;
+  border-radius: var(--border-radius);
+}
+/* Variáveis e Reset Básico (Mantido do exemplo anterior) */
+:root {
+  --primary-color: #3f51b5; /* Azul principal */
+  --secondary-color: #f8f8f8; /* Destaque */
+  --text-color: #333;
+  --bg-color: #f4f4f9;
+  --white: #fff;
+  --border-radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+a, label {
+  text-decoration: none;
+  color: var(--primary-color);
+  cursor: pointer; /* Adicionado cursor pointer para labels */
+}
+
+/* --- Estilos de Layout (Mantidos do exemplo anterior) --- */
+
+/* ... (Todo o CSS de Navbar, Inputs, Botões, etc. que você já tinha) ... */
+
+/* --- NOVOS ESTILOS PARA INTERATIVIDADE CSS-ONLY --- */
+
+/* Esconde todos os elementos de controle (radio buttons e checkboxes) */
+.checkout-radio,
+.auth-radio,
+.finish-checkbox {
+  display: none;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* 1. CONTROLE DOS PASSOS DO CHECKOUT (step-control-1, 2, 3) */
+
+.step-navigator {
+  display: flex;
+  justify-content: space-between;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border-bottom: 3px solid #ccc;
+  color: #999;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Ativa o passo 1 se o radio 1 estiver checado */
+#step-control-1:checked ~ .step-navigator #step-1,
+/* Ativa o passo 2 se o radio 2 estiver checado */
+#step-control-2:checked ~ .step-navigator #step-2,
+/* Ativa o passo 3 se o radio 3 estiver checado */
+#step-control-3:checked ~ .step-navigator #step-3 {
+  border-bottom: 3px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Oculta todos os containers de conteúdo por padrão */
+.container {
+  display: none;
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-top: 30px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Mostra o container de Identificação quando o radio 1 está checado */
+#step-control-1:checked ~ .container#login-container {
+  display: block;
+  max-width: 500px;
+}
+
+/* Mostra o container de Carrinho quando o radio 2 está checado */
+#step-control-2:checked ~ .container#cart-container {
+  display: block;
+  max-width: 800px;
+}
+
+/* Mostra o container de Pagamento quando o radio 3 está checado */
+#step-control-3:checked ~ .container#pagamento-container {
+  display: block;
+  max-width: 600px;
+}
+
+/* 2. CONTROLE DO LOGIN/CADASTRO (auth-radio) */
+
+.auth-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  /* ... estilos de tab-btn ... */
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #999;
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+
+/* Ativa a aba de Sign Up se o radio 'signup-radio' estiver checado */
+#signup-radio:checked ~ .auth-tabs #signup-tab {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+/* Ativa a aba de Log In se o radio 'login-radio' estiver checado */
+#login-radio:checked ~ .auth-tabs #login-tab {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--primary-color);
+}
+
+/* Esconde ambos os formulários por padrão */
+#login-form, #cadastro-form {
+  display: none;
+}
+
+/* Mostra o Login se o radio 'login-radio' estiver checado */
+#login-radio:checked ~ .auth-content #login-form {
+  display: block;
+}
+
+/* Mostra o Cadastro se o radio 'signup-radio' estiver checado */
+#signup-radio:checked ~ .auth-content #cadastro-form {
+  display: block;
+}
+
+/* 3. CONTROLE DA FINALIZAÇÃO DO PEDIDO (finish-checkbox) */
+
+/* Esconde o sucesso e mostra as opções por padrão */
+#pedido-finalizado {
+  display: none;
+}
+
+#payment-options-section {
+  display: block;
+}
+
+/* Quando o checkbox 'finish-control' está checado, */
+/* esconde as opções de pagamento... */
+#finish-control:checked ~ #payment-options-section {
+  display: none;
+}
+
+/* ... e mostra o bloco de pedido finalizado. */
+#finish-control:checked ~ .pedido-finalizado {
+  display: block;
+  /* Adicione estilos de sucesso aqui, se necessário */
+  text-align: center;
+  padding: 40px 0;
+  border: 2px solid #4caf50;
+  background-color: #e8f5e9;
+  border-radius: var(--border-radius);
+}
+
+/* --- Outros Estilos (Mantidos) --- */
+
+.btn {
+  /* ... Estilos de botão ... */
+  /* Garante que labels usadas como botões se comportem como blocos */
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  text-align: center; /* Centraliza o texto nas labels */
+}
+
+.primary-btn {
+  background-color: var(--primary-color);
+  color: var(--white);
+  margin-top: 20px;
+}
+
+/* ... (Restante do CSS de Carrinho, Pagamento, Footer, Responsividade) ... */

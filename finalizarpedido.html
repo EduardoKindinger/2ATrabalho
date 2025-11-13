@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>finalizarpedido</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css"> 
+  
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" aria-label="Navegação Principal">
+      <div class="logo">
+        <a href="index.html" aria-label="Página Inicial InVk">
+          <img src="./Group 1.svg" alt="Logo InVk Sneakers - Voltar para a página inicial"> 
+        </a>
+      </div>
+      <div class="nav-center">
+        <a href="index.html" class="nav-link">HOME</a> 
+        <a href="tenis.html" class="nav-link">TÊNIS</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-bar" role="search">
+          <label for="search-input" class="sr-only">Buscar tênis</label>
+          <input type="text" id="search-input" placeholder="Buscar tênis..."> 
+          <button type="button" aria-label="Buscar" id="search-button">🔍</button>
+        </div>
+        <div class="cart-icon" title="Carrinho de Compras" role="button" aria-label="Carrinho de Compras">🛒</div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content-wrapper">
+    
+    <input type="radio" name="checkout-step" id="step-control-1" checked aria-hidden="true" class="checkout-radio">
+    <input type="radio" name="checkout-step" id="step-control-2" aria-hidden="true" class="checkout-radio">
+    <input type="radio" name="checkout-step" id="step-control-3" aria-hidden="true" class="checkout-radio">
+
+    <div class="step-navigator" id="step-navigator" role="tablist">
+        <label for="step-control-1" class="step" id="step-1">1. Identificação</label>
+        <label for="step-control-2" class="step" id="step-2">2. Carrinho</label>
+        <label for="step-control-3" class="step" id="step-3">3. Pagamento</label>
+    </div>
+
+    <div class="container auth-container" id="login-container">
+        
+        <input type="radio" name="auth-tab" id="login-radio" checked aria-hidden="true" class="auth-radio">
+        <input type="radio" name="auth-tab" id="signup-radio" aria-hidden="true" class="auth-radio">
+        
+        <div class="auth-tabs">
+            <label for="signup-radio" class="tab-btn" id="signup-tab">Sign Up</label>
+            <label for="login-radio" class="tab-btn" id="login-tab">Log In</label>
+        </div>
+
+        <div class="auth-content">
+            <div id="login-form">
+                <h2>Log In</h2>
+                <input type="email" id="email-login" placeholder="Email Address" required>
+                <input type="password" id="senha-login" placeholder="Password*" required>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+                <label for="step-control-2" class="btn primary-btn">Log In e Ir para Carrinho</label> 
+                <div class="or-divider">OU</div>
+                <div class="social-login">
+                    <button class="social-btn" type="button">G</button>
+                    <button class="social-btn" type="button">🍎</button>
+                    <button class="social-btn" type="button">f</button>
+                    <button class="social-btn" type="button">X</button>
+                </div>
+                <p class="need-account">Não tem conta? <label for="signup-radio">Sign Up</label></p>
+            </div>
+
+            <div id="cadastro-form">
+                <h2>Sign Up</h2>
+                <input type="text" id="nome-cadastro" placeholder="Nome Completo" required>
+                <input type="email" id="email-cadastro" placeholder="Email Address" required>
+                <input type="password" id="senha-cadastro" placeholder="Criar Password*" required>
+                <label for="login-radio" class="btn primary-btn">Sign Up e Voltar para Login</label>
+                <p class="need-account">Já tem conta? <label for="login-radio">Log In</label></p>
+            </div>
+        </div>
+        <p class="terms-policy">
+            Ao entrar, você concorda com os <a href="#">Termos de Serviço</a> e 
+            <a href="#">Política de Privacidade</a>.
+        </p>
+    </div>
+
+    <div class="container carrinho" id="cart-container">
+      <h1>Seu Carrinho</h1>
+      <div id="cart-items">
+          <div class="cart-item"><span class="item-name">Nike Air Max 90</span><span class="item-price">R$ 499,99</span></div>
+          <div class="cart-item"><span class="item-name">Adidas Ultraboost 22</span><span class="item-price">R$ 549,90</span></div>
+      </div>
+      
+      <div id="cart-empty-message" style="text-align: center; margin-top: 50px; display: none;">
+          </div>
+
+      <div id="cart-summary">
+        <h3 style="text-align: right; margin-top: 30px;">Total: R$ <span id="cart-total">1049.89</span></h3>
+        <label for="step-control-3" class="btn primary-btn">Continuar para o Pagamento</label>
+      </div>
+    </div>
+
+    <div class="container pagamento" id="pagamento-container">
+        
+        <input type="checkbox" id="finish-control" aria-hidden="true" class="finish-checkbox">
+
+        <div id="payment-options-section">
+          <h1>Escolha a Forma de Pagamento</h1>
+          <div id="opcoes-pagamento-container">
+            <label for="finish-control" class="opcao-pagamento">💳 Cartão de Crédito</label>
+            <label for="finish-control" class="opcao-pagamento">⚡ Pix</label>
+            <label for="finish-control" class="opcao-pagamento">📄 Boleto Bancário</label>
+          </div>
+        </div>
+
+        <div class="pedido-finalizado" id="pedido-finalizado">
+          <h2>✅ Pedido Realizado com Sucesso!</h2>
+          <p>Obrigado por comprar na <strong>InVk</strong>. Seu pedido está sendo processado.</p>
+          <p>Seu código de rastreio é: <span class="rastreamento">INV93847255BR</span></p>
+          <a href="tenis.html" class="desconto-btn">🛍️ COMPRAR MAIS 50% DE DESCONTO</a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+            <img src="https://via.placeholder.com/300x30/FFFFFF?text=VISA+MASTERCARD+AMEX+DINERS+ELO+PIX" alt="Meios de Pagamento" style="max-width: 100%; height: auto;">
+            <p style="font-size: 0.9em; margin-top: 20px;">
+                <a href="#" class="report-problem">Relatar problema</a>
+            </p>
+        </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    </footer>
+
+</body>
+</html>
